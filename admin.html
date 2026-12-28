@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Saverly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111110;
+      --card: #181816;
+      --cream: #f0ece1;
+      --coral: #ec4e31;
+      --border: rgba(242,239,233,.12);
+    }
+    body { background:var(--bg); color:var(--cream); font-family:'Inter', sans-serif; margin:0; padding:30px 16px; }
+    .wrap { max-width:820px; margin:0 auto; }
+    h1 { font-family:'Instrument Serif', serif; font-weight:400; font-size:2.6rem; margin-bottom:4px; }
+    h1 em { color:var(--coral); font-style:italic; }
+    p.sub { color:#98948c; margin-bottom:24px; font-size:.9rem; }
+    .card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:20px; padding:24px; margin-bottom:20px;
+    }
+    .card h3 {
+      font-family:'Instrument Serif', serif; font-weight:400; font-size:1.45rem; margin-bottom:14px;
+      display:flex; align-items:center; gap:8px;
+    }
+    label { display:block; font-family:'JetBrains Mono', monospace; font-size:.7rem; color:#98948c; margin:14px 0 6px; text-transform:uppercase; letter-spacing:.08em; }
+    input, textarea {
+      width:100%; background:#0e0e0d; border:1px solid rgba(255,255,255,.13); color:#f0ece1;
+      padding:12px 14px; border-radius:12px; font-family:inherit; font-size:.93rem; box-sizing:border-box;
+    }
+    textarea { min-height:90px; resize:vertical; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .btn {
+      background:var(--coral); color:#fff; border:none; padding:13px 24px; border-radius:100px;
+      font-weight:600; cursor:pointer; font-size:.9rem; margin-right:10px; margin-top:10px;
+    }
+    .btn-outline { background:transparent; color:var(--cream); border:1px solid rgba(242,239,233,.28); }
+    .note {
+      font-size:.8rem; color:#c8c3b9; background:rgba(236,78,49,.12);
+      border:1px solid rgba(236,78,49,.32); padding:12px 14px; border-radius:12px; margin-bottom:20px;
+    }
+    .cs-card {
+      background:linear-gradient(135deg, rgba(236,78,49,.12), rgba(255,255,255,.02));
+      border:1px solid rgba(236,78,49,.35);
+    }
+    .checkbox-row { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .checkbox-row input[type="checkbox"] { width:auto; }
+    .toast {
+      position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+      background:var(--coral); color:#fff; padding:12px 24px; border-radius:100px;
+      font-weight:600; display:none; z-index:99;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Admin <em>Panel</em></h1>
+    <p class="sub">Ubah data aplikasi Saverly lalu simpan atau unduh <code>config.js</code>.</p>
+
+    <div class="note">
+      ℹ️ Navbar publik bersih tanpa menu Admin. Pengunjung hanya melihat Tampilan, Fitur, dan Info Rilis.
+    </div>
+
+    <div class="card">
+      <h3>Info Aplikasi Saat Ini</h3>
+      <div class="row">
+        <div><label>Nama Aplikasi</label><input id="appName" type="text"></div>
+        <div><label>Versi</label><input id="version" type="text"></div>
+      </div>
+      <div class="row">
+        <div><label>Ukuran File (MB)</label><input id="sizeMB" type="text"></div>
+        <div><label>Status</label><input id="status" type="text"></div>
+      </div>
+      <div class="row">
+        <div><label>Tanggal Rilis</label><input id="releaseDate" type="text"></div>
+        <div><label>Update Terakhir</label><input id="updatedAt" type="text"></div>
+      </div>
+
+      <label>Tagline</label>
+      <input id="tagline" type="text">
+
+      <label>Link MediaFire (File APK)</label>
+      <input id="mediafireUrl" type="url" placeholder="https://www.mediafire.com/file/...">
+
+      <label>Platform di Marquee (pisahkan koma)</label>
+      <input id="platforms" type="text">
+
+      <label>Teks Animasi Mengetik di Hero (1 kalimat per baris)</label>
+      <textarea id="typingLines"></textarea>
+
+      <label>Deskripsi Aplikasi (1 paragraf per baris)</label>
+      <textarea id="description"></textarea>
+
+      <label>Changelog (Format: tanggal | versi | teks — satu per baris)</label>
+      <textarea id="changelog"></textarea>
+
+      <label>Foto Screenshot (pisahkan koma: foto1.jpg,foto2.jpg,foto3.jpg)</label>
+      <input id="screenshots" type="text">
+    </div>
+
+    <div class="card cs-card">
+      <h3>Coming Soon V2 — Pengaturan</h3>
+      <div class="checkbox-row">
+        <input id="csEnabled" type="checkbox">
+        <label for="csEnabled" style="margin:0; text-transform:none;">Aktifkan tampilan Coming Soon V2 di website</label>
+      </div>
+      <div class="row">
+        <div><label>Versi Mendatang</label><input id="csVersion" type="text" placeholder="2.0"></div>
+        <div><label>Perkiraan Rilis</label><input id="csReleaseEstimate" type="text" placeholder="Q2 2027"></div>
+      </div>
+      <label>Judul Pengumuman</label>
+      <input id="csTitle" type="text" placeholder="Versi 2.0 Segera Hadir!">
+      <label>Catatan (Coming soon v2 akan ...)</label>
+      <textarea id="csNotes"></textarea>
+      <div class="row">
+        <div><label>Perkiraan Ukuran (MB)</label><input id="csMB" type="text" placeholder="18 – 22 MB"></div>
+        <div><label>Platform yang Akan Didukung</label><input id="csPlatforms" type="text" placeholder="Android, iOS, Windows, Linux"></div>
+      </div>
+      <label>Fitur Baru (1 fitur per baris)</label>
+      <textarea id="csFeatures"></textarea>
+    </div>
+
+    <div class="card">
+      <button class="btn" onclick="saveConfig()">Simpan Perubahan</button>
+      <button class="btn btn-outline" onclick="exportConfig()">Download config.js</button>
+      <button class="btn btn-outline" onclick="resetConfig()">Reset Default</button>
+      <a href="index.html" class="btn btn-outline" style="text-decoration:none; display:inline-block;">Lihat Website</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Berhasil disimpan!</div>
+
+  <script src="config.js"></script>
+  <script>
+    const def = window.SAVERLY_DEFAULT_CONFIG;
+    const saved = localStorage.getItem('saverly_config');
+    const cur = saved ? { ...def, ...JSON.parse(saved) } : def;
+
+    function fillForm(c) {
+      document.getElementById('appName').value = c.appName;
+      document.getElementById('version').value = c.version;
+      document.getElementById('sizeMB').value = c.sizeMB;
+      document.getElementById('status').value = c.status;
+      document.getElementById('releaseDate').value = c.releaseDate;
+      document.getElementById('updatedAt').value = c.updatedAt;
+      document.getElementById('tagline').value = c.tagline;
+      document.getElementById('mediafireUrl').value = c.mediafireUrl;
+      document.getElementById('platforms').value = (c.platforms || []).join(', ');
+      document.getElementById('typingLines').value = (c.typingLines || []).join('\n');
+      document.getElementById('description').value = (c.description || []).join('\n');
+      document.getElementById('changelog').value = (c.changelog || []).map(x => `${x.date} | ${x.version} | ${x.text}`).join('\n');
+      document.getElementById('screenshots').value = (c.screenshots || []).map(x => x.src).join(', ');
+
+      const cs = c.comingSoon || {};
+      document.getElementById('csEnabled').checked = cs.enabled !== false;
+      document.getElementById('csVersion').value = cs.version || '2.0';
+      document.getElementById('csTitle').value = cs.title || '';
+      document.getElementById('csNotes').value = cs.notes || '';
+      document.getElementById('csMB').value = cs.estimatedMB || '';
+      document.getElementById('csPlatforms').value = cs.platforms || '';
+      document.getElementById('csReleaseEstimate').value = cs.releaseEstimate || '';
+      document.getElementById('csFeatures').value = (cs.features || []).join('\n');
+    }
+
+    function collectForm() {
+      const desc = document.getElementById('description').value.split('\n').filter(Boolean);
+      const chg = document.getElementById('changelog').value.split('\n').filter(Boolean).map(line => {
+        const [date, version, ...rest] = line.split('|').map(s => s.trim());
+        return { date: date || '', version: version || '', text: rest.join(' | ') || '' };
+      });
+      const shots = document.getElementById('screenshots').value.split(',').map(s => s.trim()).filter(Boolean)
+        .map((src, i) => ({ src, title: `Tampilan ${i + 1}`, desc: `Screenshot aplikasi ${i + 1}` }));
+
+      return {
+        appName: document.getElementById('appName').value,
+        version: document.getElementById('version').value,
+        sizeMB: document.getElementById('sizeMB').value,
+        status: document.getElementById('status').value,
+        releaseDate: document.getElementById('releaseDate').value,
+        updatedAt: document.getElementById('updatedAt').value,
+        tagline: document.getElementById('tagline').value,
+        mediafireUrl: document.getElementById('mediafireUrl').value,
+        platforms: document.getElementById('platforms').value.split(',').map(s => s.trim()).filter(Boolean),
+        typingLines: document.getElementById('typingLines').value.split('\n').map(s => s.trim()).filter(Boolean),
+        description: desc,
+        changelog: chg,
+        screenshots: shots,
+        features: def.features,
+        supportedOS: def.supportedOS,
+        comingSoon: {
+          enabled: document.getElementById('csEnabled').checked,
+          version: document.getElementById('csVersion').value || '2.0',
+          title: document.getElementById('csTitle').value || 'Versi 2.0 Segera Hadir!',
+          notes: document.getElementById('csNotes').value,
+          features: document.getElementById('csFeatures').value.split('\n').map(s => s.trim()).filter(Boolean),
+          estimatedMB: document.getElementById('csMB').value || '-',
+          platforms: document.getElementById('csPlatforms').value || '-',
+          releaseEstimate: document.getElementById('csReleaseEstimate').value || '-'
+        }
+      };
+    }
+
+    function saveConfig() {
+      localStorage.setItem('saverly_config', JSON.stringify(collectForm()));
+      showToast('Tersimpan di browser! Buka index.html untuk melihat.');
+    }
+
+    function exportConfig() {
+      const data = { ...def, ...collectForm() };
+      const content = `window.SAVERLY_DEFAULT_CONFIG = ${JSON.stringify(data, null, 2)};\n`;
+      const blob = new Blob([content], { type: 'application/javascript' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'config.js';
+      a.click();
+      showToast('config.js diunduh! Upload ke GitHub untuk update permanen.');
+    }
+
+    function resetConfig() {
+      localStorage.removeItem('saverly_config');
+      fillForm(def);
+      showToast('Dikembalikan ke default.');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2600);
+    }
+
+    fillForm(cur);
+  </script>
+</body>
+</html>
